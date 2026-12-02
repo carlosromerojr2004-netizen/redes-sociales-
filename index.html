@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortenix — Nuestras Redes Oficiales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #060913;
+      --bg-card: rgba(15, 22, 41, 0.65);
+      --border-card: rgba(56, 189, 248, 0.22);
+      --cyan: #38bdf8;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 24px 16px;
+    }
+
+    /* Fondo con cuadrícula tecnológica animada */
+    .tech-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 90%);
+      z-index: 0;
+      animation: gridDrift 25s linear infinite;
+    }
+
+    /* Orbes de luz ambiental flotantes */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      z-index: 0;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--cyan);
+      top: -80px;
+      left: -80px;
+      animation: floatOrb1 12s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--purple);
+      bottom: -100px;
+      right: -80px;
+      animation: floatOrb2 15s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: var(--blue);
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.22;
+      animation: pulseOrb 8s ease-in-out infinite;
+    }
+
+    /* Contenedor principal */
+    .container {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-card);
+      border-radius: 28px;
+      padding: 36px 26px 28px;
+      box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: cardEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Borde superior luminoso animado */
+    .container::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+      animation: borderGlow 4s ease-in-out infinite;
+    }
+
+    /* Sección del Logo con ondas de radar */
+    .logo-wrapper {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .radar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      border: 1.5px solid var(--cyan);
+      opacity: 0;
+      animation: radarPulse 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+
+    .radar-ring:nth-child(2) {
+      border-color: var(--purple);
+      animation-delay: 1.6s;
+    }
+
+    .logo-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #0d1426, #070b16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+      position: relative;
+      z-index: 2;
+      animation: logoFloat 4s ease-in-out infinite;
+    }
+
+    /* SVG del isotipo Vortenix */
+    .logo-svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .logo-arc {
+      transform-origin: center;
+      animation: spinSlow 14s linear infinite;
+    }
+
+    /* Badge de estado en vivo */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.2s;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--green);
+      animation: blinkDot 1.8s infinite;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.3s;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple), var(--cyan));
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 5s linear infinite;
+    }
+
+    .brand-desc {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 360px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.45s;
+    }
+
+    /* Lista de enlaces */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(11, 17, 33, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 16px 18px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      opacity: 0;
+    }
+
+    .link-card:nth-child(1) { animation: fadeUp 0.7s ease forwards 0.6s; }
+    .link-card:nth-child(2) { animation: fadeUp 0.7s ease forwards 0.75s; }
+    .link-card:nth-child(3) { animation: fadeUp 0.7s ease forwards 0.9s; }
+
+    /* Efecto de brillo deslizante al pasar el cursor */
+    .link-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(56, 189, 248, 0.18),
+        rgba(139, 92, 246, 0.18),
+        transparent
+      );
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+    }
+
+    .link-card:hover::after {
+      left: 150%;
+    }
+
+    .link-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      border-color: var(--cyan);
+      box-shadow: 
+        0 12px 30px rgba(56, 189, 248, 0.18),
+        0 0 18px rgba(139, 92, 246, 0.15);
+    }
+
+    .link-card.facebook:hover {
+      border-color: var(--purple);
+      box-shadow: 
+        0 12px 30px rgba(139, 92, 246, 0.22),
+        0 0 18px rgba(59, 130, 246, 0.15);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      z-index: 1;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      transition: transform 0.35s ease;
+    }
+
+    .link-card:hover .icon-box {
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    .icon-ig {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(139, 92, 246, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+    }
+
+    .icon-fb {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.28));
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      color: #a78bfa;
+    }
+
+    .icon-web {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
+    .link-info h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .link-info p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .arrow-icon {
+      color: var(--text-muted);
+      transition: transform 0.3s ease, color 0.3s ease;
+      z-index: 1;
+    }
+
+    .link-card:hover .arrow-icon {
+      transform: translateX(5px);
+      color: var(--cyan);
+    }
+
+    /* Botón secundario para copiar enlaces */
+    .share-bar {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 1.05s;
+    }
+
+    .copy-btn {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity 0.25s ease, transform 0.2s ease;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+    }
+
+    .copy-btn:hover {
+      opacity: 0.92;
+      transform: scale(1.04);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= ANIMACIONES KEYFRAMES ================= */
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 42px 42px; }
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 50px) scale(1.15); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-60px, -45px) scale(1.18); }
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.18; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.32; }
+    }
+
+    @keyframes cardEntrance {
+      0% { opacity: 0; transform: translateY(28px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { opacity: 0.35; transform: scaleX(0.85); }
+      50% { opacity: 1; transform: scaleX(1.05); }
+    }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 250% center; }
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondos animados -->
+  <div class="tech-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <main class="container">
+    <div class="header">
+      <!-- Logo Vortenix con ondas -->
+      <div class="logo-wrapper">
+        <div class="radar-ring"></div>
+        <div class="radar-ring"></div>
+        <div class="logo-box">
+          <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="vortenixGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="50%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="52" height="52" rx="16" stroke="url(#vortenixGrad)" stroke-width="2.5" stroke-opacity="0.65" />
+            <g class="logo-arc">
+              <path d="M32 14C41.9411 14 50 22.0589 50 32C50 41.9411 41.9411 50 32 50C25.5 50 19.8 46.5 16.6 41.2" stroke="url(#vortenixGrad)" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M32 21C38.0751 21 43 25.9249 43 32C43 38.0751 38.0751 43 32 43C27.5 43 23.6 40.3 21.9 36.4" stroke="url(#vortenixGrad)" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+            <circle cx="32" cy="32" r="4.5" fill="url(#vortenixGrad)" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Infraestructura activa 24/7</span>
+      </div>
+
+      <h1 class="brand-title">
+        <span class="gradient-text">Vortenix</span>
+      </h1>
+      <p class="brand-desc">
+        Tu negocio vigilado, conectado y respaldado las 24 horas. Conéctate con nosotros en nuestras redes oficiales.
+      </p>
+    </div>
+
+    <!-- Enlaces solicitados -->
+    <section class="links-list">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/vortenixtegno/" target="_blank" rel="noopener noreferrer" class="link-card instagram">
+        <div class="link-left">
+          <div class="icon-box icon-ig">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+          <div class="link-info">
+            <h3>Instagram Oficial</h3>
+            <p>@vortenixtegno · Novedades y proyectos</p>
+          </div>
+        </div>
+        <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/profile.php?id=61596770717554" target="_blank" rel="noopener noreferrer" class="link-card facebook">
+        <div class="link-left">
+          <div class="icon-box icon-fb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </div>
+          <div class="link-info">
+            <h3>Página de Facebook</h3>
+            <p>Vortenix · Comunidad y contacto directo</p>
+          </div>
+        </div>
+        <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+
+      <!-- Sitio Web -->
+      <a href="https://carlosromerojr2004-netizen.github.io/vortenix-final/#inicio" target="_blank" rel="noopener noreferrer" class="link-card web">
+        <div class="link-left">
+          <div class="icon-box icon-web">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <div class="link-info">
+            <h3>Sitio Web & Planes</h3>
+            <p>Conoce la plataforma y activa tu plan</p>
+          </div>
+        </div>
+        <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+    </section>
+
+    <footer class="share-bar">
+      <span>© Vortenix · Todos los derechos</span>
+      <button class="copy-btn" id="copyBtn" onclick="copiarEnlace()">Copiar enlace</button>
+    </footer>
+  </main>
+
+  <script>
+    function copiarEnlace() {
+      const btn = document.getElementById('copyBtn');
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        btn.textContent = '¡Copiado!';
+        btn.style.background = 'linear-gradient(90deg, #10b981, #38bdf8)';
+        setTimeout(() => {
+          btn.textContent = 'Copiar enlace';
+          btn.style.background = 'linear-gradient(90deg, #38bdf8, #8b5cf6)';
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
